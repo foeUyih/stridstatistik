@@ -95,7 +95,10 @@ const { chromium } = require("playwright");
   }
 
   // Svenskt datum (ÅÅÅÅ-MM-DD)
-  const svensktDatum = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" }).format(new Date());
+  // Gårdagens datum (dagens datum - 1) i svensk tidszon (ÅÅÅÅ-MM-DD)
+  const igar = new Date(Date.now() - 86400000);
+  const svensktDatum = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" }).format(igar);
+
 
   console.log(`Skickar ${allaAktiva.length} aktiva spelare för datum ${svensktDatum}...`);
   const res = await fetch(apiUrl, {
